@@ -1,0 +1,36 @@
+name: Daily Article Generation
+
+on:
+  schedule:
+    - cron: '0 6 * * *'  # 毎日 6:00 UTC（日本時間 15:00）
+  workflow_dispatch:  # 手動実行も可能
+
+jobs:
+  generate-article:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: Generate theme ideas
+        id: themes
+        run: node scripts/generate-themes.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      
+      - name: Send theme options to Slack
+        run: node scripts/send-slack-message.js
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          THEMES: ${{ steps.themes.outputs.themes }}
