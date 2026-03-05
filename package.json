@@ -1,0 +1,16 @@
+{
+  "name": "kuruma-log-automation",
+  "version": "1.0.0",
+  "description": "Automated article generation with Claude, Gemini, and Slack",
+  "main": "scripts/generate-themes.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "@google/generative-ai": "^0.1.0",
+    "@slack/web-api": "^6.9.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1"
+  }
+}
